@@ -1,23 +1,24 @@
 import { useState } from "react";
 import Board from "./Board";
+import { moveUp, moveDown } from "../services/gameMovements.js";
 
 const startSquares = [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
   "X",
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
+  "X",
+  "X",
+  "X",
 ];
 
 const keysCode = ["ArrowUp", "ArrowDown", "ArrowRight", "ArrowLeft"];
@@ -27,24 +28,13 @@ export default function Game() {
 
   const arrowPressHandler = (e) => {
     if (keysCode.includes(e.code)) {
-      setSquares([
-        null,
-        "X",
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-        null,
-      ]);
+      if (e.code === "ArrowUp") {
+        console.log("Hello from move up");
+        setSquares(moveUp([...squares]));
+      } else if (e.code === "ArrowDown") {
+        console.log("Hello from move up");
+        setSquares(moveDown([...squares]));
+      }
     }
   };
   return (
